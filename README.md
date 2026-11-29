@@ -119,7 +119,7 @@ Ticked by hand for now; the kit has no command for it yet. GitHub doesn't let yo
 
 - [ ] ship-spec is installed and made for this kit: chat checks it against the Kit line before each job.
 - [ ] The project has its own Claude Project, with the instructions block from chat pasted in.
-- [ ] The mg-ship-kit plugin is installed in the Code tab and `/mg-ship-kit:next` is in the command list.
+- [ ] The Code tab shows `/mg-ship-kit:next` in its command list, from your account's plugin, not a copy installed with `/plugin` (step 1, item 6).
 - [ ] A cloud session on the repo's dev branch also shows `/mg-ship-kit:next`.
 - [ ] The Notion connector is on, and the Code tab can open the project page.
 
