@@ -2,7 +2,7 @@
 
 *This is the public copy of the guide. It is published from the private kit repo on every release, so changes made here are overwritten.*
 
-**v0.1.34 — 4 Dec 2026.** For ship-spec 0.18.6 and the mg-ship-kit plugin 0.18.6. The deploy parts (the end of step 5, step 8 and the track chapters) stay thin until the first runs on each track and get rewritten from what they teach. Where this guide and the kit disagree, the kit is right. English is the master; [README.ru.md](README.ru.md) is the Russian edition, made from each English release. This guide describes the kit and never copies its files: for exact columns and commands, follow the links.
+**v0.1.35 — 8 Dec 2026.** For ship-spec 0.19.0 and the mg-ship-kit plugin 0.19.0. The deploy parts (the end of step 5, step 8 and the track chapters) stay thin until the first runs on each track and get rewritten from what they teach. Where this guide and the kit disagree, the kit is right. English is the master; [README.ru.md](README.ru.md) is the Russian edition, made from each English release. This guide describes the kit and never copies its files: for exact columns and commands, follow the links.
 
 New here? Open a new Claude chat, paste this page's link, and ask it to walk you through steps 1 to 6.
 
@@ -74,8 +74,9 @@ The page, top to bottom. The exact lines, columns and views are in [plugins/mg-s
 | Backlog | One row per request: who said it (the client, your notes on the client, a user, your own idea, a competitor), the exact words, which client asked, status (New → Specced, or Dropped), a link to its piece and that piece's live status. | Chat, from what you give it: meeting notes, an idea, a screenshot, a user's words. You may also add a row by hand |
 | Notes | Yours. No tool reads it. | You |
 | Build map — *repo* | One sub-page per set-up repo (D91): how the project is built, so chat specs to fit what exists. Tables with their key columns, endpoints and screens, counted from the code by the size check's own code, plus a few lines on key decisions and known gaps. It names the dev commit it describes and says whether dev has changed since. A read-only copy of `contracts/map/build-map.md`. | Only Claude Code: setup makes it, every `/mg-ship-kit:done` rewrites it; a hand edit stops it |
+| Special rules — *project* | Only on a project that has them (D98): the project's own rules for its tracker, its specs and its commands, where Ship's don't fit. A read-only copy of `ship.rules.md` in its repo. Where a line names the Ship rule it changes, it wins on that project; it never switches off a check. To add or change one, tell Claude Code in your own words. | Claude Code, on your word; chat reads it before every job |
 
-Rules for the whole page: no password, key or server login anywhere on it. Views sort and never filter. Rows are dropped, never deleted.
+Rules for the whole page: no password, key or server login anywhere on it. The default views sort and never filter. Rows are dropped, never deleted.
 
 ## 5. Code: set the repo up
 
