@@ -2,7 +2,7 @@
 
 *This is the public copy of the guide. It is published from the private kit repo on every release, so changes made here are overwritten.*
 
-**v0.1.37 — 9 Dec 2026.** For ship-spec 0.19.2 and the mg-ship-kit plugin 0.19.2. The deploy parts (the end of step 5, step 8 and the track chapters) stay thin until the first runs on each track and get rewritten from what they teach. Where this guide and the kit disagree, the kit is right. English is the master; [README.ru.md](README.ru.md) is the Russian edition, made from each English release. This guide describes the kit and never copies its files: for exact columns and commands, follow the links.
+**v0.1.38 — 14 Dec 2026.** For ship-spec 0.19.3 and the mg-ship-kit plugin 0.19.3. The deploy parts (the end of step 5, step 8 and the track chapters) stay thin until the first runs on each track and get rewritten from what they teach. Where this guide and the kit disagree, the kit is right. English is the master; [README.ru.md](README.ru.md) is the Russian edition, made from each English release. This guide describes the kit and never copies its files: for exact columns and commands, follow the links.
 
 New here? Open a new Claude chat, paste this page's link, and ask it to walk you through steps 1 to 6.
 
@@ -149,7 +149,7 @@ Three roles help before a spec. Each is a way of talking, not a step: none of th
 
 **Pick up and build (Code tab)**
 
-- Run `/mg-ship-kit:next`. It takes the lowest-Order Ready piece of this repo whose dependencies are all On dev or Done, saves the contract to `contracts/`, marks the row Building and writes a read-only copy into the row. Only Claude Code writes that copy; a hand edit stops it. Then it builds the piece and runs the CTO check (below) in the same run, with no stop between.
+- Run `/mg-ship-kit:next`. It takes the lowest-Order Ready piece of this repo whose dependencies are all On dev or Done, saves the contract to `contracts/`, marks the row Building and writes a read-only copy into the row. Only Claude Code writes that copy; a hand edit stops it. Then it builds the piece and runs the CTO check (below) in the same run, with no stop between. When the tests, the check and the security review pass and nothing needs your word, it pushes to dev without asking.
 - To build two pieces at once (D93), open a second session with its own copy of the repo, a new cloud session or a desktop session in its own worktree, and run `/mg-ship-kit:next` there. One piece builds per session; two sessions in one folder can't both build, since the second `/mg-ship-kit:next` sees the first piece and refuses. You may start them at the same time: if both reach for the same row, one claims it and the other backs off and picks another. If both still build it, the CTO check of the one that lost stops before its push and asks you which to keep. Each extra session means one more check, review and client test for you; parallel pays only when you wait on Claude more than Claude waits on you.
 - A row specced before Depends on builds only while nothing else of its repo is building, as before; say "add the Depends on lines" in chat to change that.
 - Claude builds what the contract lists and nothing more. You read the one screen, not the plan.
@@ -181,7 +181,7 @@ Three roles help before a spec. Each is a way of talking, not a step: none of th
 **A quick fix: one word, one label (Code tab)**
 
 - For a change you decide on yourself: a word, a label, a colour, spacing. Say it in the Code tab in your own words, or type `/mg-ship-kit:quick change "Sign in" to "Log in" on /login`. There is no spec in chat (D92).
-- Claude writes a tiny contract from your words (Size 0, your name and the date as the approval), adds a `Quick: …` row to the tracker, makes the change and runs the CTO check. On your yes it pushes to dev.
+- Claude writes a tiny contract from your words (Size 0, your name and the date as the approval), adds a `Quick: …` row to the tracker, makes the change and runs the CTO check. When it passes, it pushes to dev without asking.
 - The script holds it to the lane, and the push gate and GitHub check it again: at most 10 lines added and 10 removed, in at most 3 files that already exist; no new, deleted or binary file; no dependency, deploy, CI workflow, env, SQL or migration file. Nothing in `ship.json` raises the limits. Over them, Claude trims the change to your line, or says it's too big for the quick lane and you spec it in chat.
 - The security review still runs when the script flags a file, a login page for example.
 - It waits while another piece is building or a chain is open, and gives your line back to run later. Keep a list, and run them once the piece is on dev.
