@@ -2,7 +2,7 @@
 
 *This is the public copy of the guide. It is published from the private kit repo on every release, so changes made here are overwritten.*
 
-**v0.1.38 — 14 Dec 2026.** For ship-spec 0.19.3 and the mg-ship-kit plugin 0.19.3. The deploy parts (the end of step 5, step 8 and the track chapters) stay thin until the first runs on each track and get rewritten from what they teach. Where this guide and the kit disagree, the kit is right. English is the master; [README.ru.md](README.ru.md) is the Russian edition, made from each English release. This guide describes the kit and never copies its files: for exact columns and commands, follow the links.
+**v0.1.39 — 14 Dec 2026.** For ship-spec 0.20.0 and the mg-ship-kit plugin 0.20.0. The deploy parts (the end of step 5, step 8 and the track chapters) stay thin until the first runs on each track and get rewritten from what they teach. Where this guide and the kit disagree, the kit is right. English is the master; [README.ru.md](README.ru.md) is the Russian edition, made from each English release. This guide describes the kit and never copies its files: for exact columns and commands, follow the links.
 
 New here? Open a new Claude chat, paste this page's link, and ask it to walk you through steps 1 to 6.
 
@@ -35,7 +35,7 @@ Per person and per machine. Done once; item 8 says what to repeat after a kit ch
 7. **Check.** In a new chat, "what version is ship-spec?" names the version on the kit's main. In the Code tab, `/plugin` lists `mg-ship-kit@synced` and `/mg-ship-kit:setup` is in the command list.
 8. **After a kit change.** The kit's README says what changed. Most of it now comes by itself:
    - **The plugin**, in chat and in Code, updates itself from your account. Chat has it within minutes of the merge. Code downloads it when it starts; an open session shows "Plugins changed. Run /reload-plugins to activate."
-   - **Each project**, at its next Claude Code session: the plugin opens a PR on the repo that refreshes the GitHub check, and, after a minor update, Claude updates the Kit line on the project page (a patch leaves it as it is). Merge the PR into dev, then pull dev. The PR needs `gh` logged in; without it, Claude says to run `/mg-ship-kit:setup` and commit `.github/` instead.
+   - **Each project**, at its next Claude Code session: the plugin opens a PR on the repo that refreshes the GitHub check, and, after a minor update, Claude updates the Kit line on the project page (a patch leaves it as it is). Merge the PR into dev, then pull dev and run `/reload-plugins`: until you do, your next push to dev is refused. The PR needs `gh` logged in; without it, Claude says to run `/mg-ship-kit:setup` and commit `.github/` instead.
    - **The project page** gets any new column or line from chat itself, before its next job. It only adds.
 
    **Once, for 0.16.0:** nothing to install. Chat adds the tracker's Depends on column by itself and offers to write the Depends on lines of the rows already Ready; a row without one builds one at a time, as before (step 7). **Once, for 0.15.0:** in each repo, run `/mg-ship-kit:setup` again on `dev` and commit what it wrote (the Kit line, and the CI copy, which now holds the quick lane's limits). Then `/mg-ship-kit:quick` is ready (step 7). Claude can now run `/mg-ship-kit:cto-check` and `/mg-ship-kit:quick` for you on your own words; you can still type them. **Once, for 0.14.0:** in each repo, run `/mg-ship-kit:setup` again on `dev` and commit what it wrote: it makes the repo's build map and its "Build map" sub-page (step 5). Chat raises the page to layout 5 by itself. **Once, for 0.13.0:** nothing to install. If a project's code lives in several repos, say "add a repo" in chat for each one you ship from, run `/mg-ship-kit:setup` in each of them on `dev`, and set the Repo of its Ready rows (step 3). **Once, for 0.7.0:** remove the old copies (item 6) and add the plugin on your account (item 5). Then in each project, open a Claude Code session and run `/mg-ship-kit:setup` once. It takes the old plugin lines out of `.claude/settings.json`, takes the kit's old rule lines out of `CLAUDE.md` (they come from the plugin now) and asks for the Kit line. Commit what it changed. Then in chat say "give me the project instructions" and paste them into the project's Claude Project (step 4, item 5). **Once, for 0.4.0:** the plugin was renamed from `ship` to `mg-ship-kit`, so an update doesn't carry it over. Run `/plugin uninstall ship@ship-kit`, then `/plugin install mg-ship-kit@ship-kit`, then `/reload-plugins`. In each project, run `/mg-ship-kit:setup` and change any `/ship:` command in its `CLAUDE.md` to `/mg-ship-kit:`; setup warns until you do.
@@ -226,7 +226,21 @@ Some features are one thing to the client and five pieces to build: a list page,
 - Bugs and requests sit in the same Backlog, in the client's words. One list.
 - A bug becomes a piece marked `Fixes:` (D77): chat adds the line when the request says something broke, and you can correct it at approval. A bug fix doesn't pass the check until Claude records what stops it next time (D76, D78): a test that fails on the bug, a line for the project's CLAUDE.md (only with your yes), or, when the kit itself should have caught it, an issue on ship-kit labelled `lesson` (D79). There's no list of rules to remember: each lesson is something that runs, or a fact Claude reads. Triage the `lesson` issues on ship-kit now and then; the good ones become kit checks.
 
-## 10. Not in the kit yet
+## 10. Work as a team
+
+Several people can share one project (D105). Everyone files meetings, adds ideas and drafts contracts in chat, and everyone builds in their own Claude Code sessions. Pieces that don't depend on each other build at once, as in step 7. Where this guide says "you approve", read "someone on the Approvers line" (item 6) once a project has one.
+
+1. **Each person** does step 1 on their own account and machine.
+2. **Notion:** add them to the project's teamspace (step 2). Never a client.
+3. **GitHub:** give them write access to the project's repo (or each repo), so they can push to `dev`. Only push `dev` to `main` (step 8) when you have agreed who releases.
+4. **Code:** each person runs `/mg-ship-kit:setup` once in each repo, on their own machine (step 5). It writes their own settings; the repo's files are already there. If git shows a changed file after it, commit it to dev as step 5 says.
+5. **Who builds what.** When someone picks a piece up, their name goes on the tracker's **Builder** column. Claude takes it from git's `user.name`; a cloud session, where git's name is `Claude`, asks once. Ask "what's building?" in chat to see who has what. A clash between two pieces (step 7) stops in the session that pushes second; it names the other piece, and the tracker says whose it is.
+6. **Who approves.** By default anyone in the teamspace may approve a contract. To limit that, say "set the approvers" in chat: the Facts get a line like `Approvers: Sam, Nigora`. From then on, a contract approved by someone else isn't picked up, and only those people may ask for a quick fix, waive a security finding, clear a secret alarm, adopt code on dev or add a package to the stack list. Claude Code copies the line into each repo at its next command. Only a person on the line can change it.
+7. **Kit updates** reach everyone as step 1 item 8 says: after the refresh PR is merged, each person pulls `dev` and runs `/reload-plugins`.
+
+What it doesn't do: Claude can't see who is typing. The names are what people say in chat and in Code, so the Approvers line stops mistakes, not someone who types another person's name. Building in parallel was built for one person running several sessions. Nobody has run it with a team yet, so the first project to try it will find gaps: file them as `lesson` issues on ship-kit.
+
+## 11. Not in the kit yet
 
 Listed so nobody expects it:
 
