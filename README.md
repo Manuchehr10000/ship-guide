@@ -2,7 +2,7 @@
 
 *This is the public copy of the guide. It is published from the private kit repo on every release, so changes made here are overwritten.*
 
-**v0.1.41 — 18 Dec 2026.** For ship-spec 0.21.0 and the mg-ship-kit plugin 0.21.0. The deploy parts (the end of step 5, and step 8) are thin, and get rewritten after the first releases to production. Where this guide and the kit disagree, the kit is right. English is the master; [README.ru.md](README.ru.md) is the Russian edition, made from each English release. This guide describes the kit and never copies its files: for exact columns and commands, follow the links.
+**v0.1.43 — 19 Dec 2026.** For ship-spec 0.21.1 and the mg-ship-kit plugin 0.21.1. The deploy parts (the end of step 5, and step 8) are thin, and get rewritten after the first releases to production. Where this guide and the kit disagree, the kit is right. English is the master; [README.ru.md](README.ru.md) is the Russian edition, made from each English release. This guide describes the kit and never copies its files: for exact columns and commands, follow the links.
 
 New here? Open a new Claude chat, paste this page's link, and ask it to walk you through steps 1 to 6.
 
@@ -86,6 +86,7 @@ The page, top to bottom. The exact lines, columns and views are in [plugins/mg-s
 | Part | What it holds | Who writes it |
 | --- | --- | --- |
 | Facts | Fixed facts and links: what it does, how it's sold, the track, clients and contacts, the repo (or the list of repos), dev and live links, the Drive folder, the design system, where secrets are kept. Never a secret itself. | Chat at start; you correct it |
+| Direction | Where the project is heading and the decisions that shape what gets built, latest version only. Chat weighs it at every spec and says when a request goes against it. Claude Code never reads it: it builds from the contract. After a change, chat names the pieces specced before it, and you decide which to change. | Chat, on your word ("set the direction") |
 | Tracker | One row per piece: name, order, status (Ready → Building → On dev → Done, or Dropped), size, contract file, security (the review's result), repo (which repo it lives in), depends on (the pieces it needs on dev first). The full contract sits inside the row. | Chat adds Ready rows; after pickup only Claude Code |
 | Meetings | One row per client meeting, the notes in the body. Ticked once every request is filed. | You; chat ticks it |
 | Backlog | One row per request: who said it (the client, your notes on the client, a user, your own idea, a competitor), the exact words, which client asked, status (New → Specced, or Dropped), a link to its piece and that piece's live status. | Chat, from what you give it: meeting notes, an idea, a screenshot, a user's words. You may also add a row by hand |
@@ -226,7 +227,7 @@ Some features are one thing to the client and five pieces to build: a list page,
 
 | Command | Where | What it does |
 | --- | --- | --- |
-| "start a project", "file the meeting", "add an idea", "spec a piece", "spec a chain", "add a repo", "give me the project instructions" | chat | the ship-spec skill |
+| "start a project", "file the meeting", "add an idea", "spec a piece", "spec a chain", "add a repo", "set the direction", "give me the project instructions" | chat | the ship-spec skill |
 | "status" | chat | what's building, what's on dev waiting for the client, what's Ready next and what it waits for, and how many requests are new |
 | "Summon PO", "Summon Client", "Summon Architect", market research | chat; Architect and market research also in the Code tab | think a request through before a spec; none writes a contract or a tracker row |
 | `/mg-ship-kit:setup` | Code tab | once per repo, on dev; again when the track changes, or when the plugin can't open its refresh PR |
@@ -267,7 +268,7 @@ Several people can share one project. Everyone files meetings, adds ideas and dr
 3. **GitHub:** give them write access to the project's repo (or each repo), so they can push to `dev`. Only push `dev` to `main` (step 8) when you have agreed who releases.
 4. **Code:** each person runs `/mg-ship-kit:setup` once in each repo, on their own machine (step 5). It writes their own settings; the repo's files are already there. If git shows a changed file after it, commit it to dev as step 5 says.
 5. **Who builds what.** When someone picks a piece up, their name goes on the tracker's **Builder** column. Claude takes it from git's `user.name`; a cloud session, where git's name is `Claude`, asks once. Ask "what's building?" in chat to see who has what. A clash between two pieces (step 7) stops in the session that pushes second; it names the other piece, and the tracker says whose it is.
-6. **Who approves.** By default anyone in the teamspace may approve a contract. To limit that, say "set the approvers" in chat: the Facts get a line like `Approvers: Sam, Nigora`. From then on, a contract approved by someone else isn't picked up, and only those people may ask for a quick fix, waive a security finding, clear a secret alarm, adopt code on dev or add a package to the stack list. Claude Code copies the line into each repo at its next command. Only a person on the line can change it.
+6. **Who approves.** By default anyone in the teamspace may approve a contract. To limit that, say "set the approvers" in chat: the Facts get a line like `Approvers: Sam, Nigora`. From then on, a contract approved by someone else isn't picked up, and only those people may ask for a quick fix, waive a security finding, clear a secret alarm, adopt code on dev, add a package to the stack list or change the project's Direction. Claude Code copies the line into each repo at its next command. Only a person on the line can change it.
 7. **Kit updates** reach everyone as step 1 item 8 says: after the refresh PR is merged, each person pulls `dev` and runs `/reload-plugins`.
 
 What it doesn't do: Claude can't see who is typing. The names are what people say in chat and in Code, so the Approvers line stops mistakes, not someone who types another person's name. Building in parallel was built for one person running several sessions. Nobody has run it with a team yet, so the first project to try it will find gaps: file them as `lesson` issues on ship-kit.
